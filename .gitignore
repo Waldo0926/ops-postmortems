@@ -1,0 +1,3 @@
+.sanitize-denylist
+.DS_Store
+__pycache__/
