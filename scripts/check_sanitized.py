@@ -30,6 +30,7 @@ ALLOWED_DOMAINS = {
     "example.com", "example.net", "example.org",
     "github.com", "google.com", "kernel.org", "nftables.org",
     "huggingface.co", "docs.docker.com", "blog.secureview.tech",
+    "sxwen.com", "docs.sxwen.com",
     "shields.io", "img.shields.io", "creativecommons.org",
 }
 TLDS = "com|net|org|io|my|tech|co|cn|dev|app|edu"
