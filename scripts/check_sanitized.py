@@ -36,7 +36,9 @@ ALLOWED_DOMAINS = {
 TLDS = "com|net|org|io|my|tech|co|cn|dev|app|edu"
 
 V4_RE = re.compile(r"(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(?:/\d{1,2})?(?![\d.])")
-V6_RE = re.compile(r"(?<![0-9a-fA-F:])((?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F:]*)")
+V6_RE = re.compile(
+    r"(?<![0-9a-fA-F:])([0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{0,4}){2,7}):?(?![0-9a-fA-F:])"
+)
 DOMAIN_RE = re.compile(rf"\b((?:[a-z0-9-]+\.)+(?:{TLDS}))\b", re.IGNORECASE)
 EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 
@@ -72,11 +74,17 @@ def check_line(line, denylist):
         if addr.is_global and not in_any(addr, ALLOWED_V4):
             problems.append(f"public IPv4 {addr}")
     for m in V6_RE.finditer(line):
-        raw = m.group(1).rstrip(":")
+        raw = m.group(1)
         try:
             addr = ipaddress.IPv6Address(raw)
         except ValueError:
-            continue
+            if raw.endswith(":") and not raw.endswith("::"):
+                try:
+                    addr = ipaddress.IPv6Address(raw[:-1])
+                except ValueError:
+                    continue
+            else:
+                continue
         if addr.is_global and not in_any(addr, ALLOWED_V6):
             problems.append(f"global IPv6 {addr}")
     for m in DOMAIN_RE.finditer(line):
