@@ -29,7 +29,7 @@ ALLOWED_V6 = ["2001:db8::/32", "2606:4700:4700::1111/128"]
 ALLOWED_DOMAINS = {
     "example.com", "example.net", "example.org",
     "github.com", "google.com", "kernel.org", "nftables.org",
-    "huggingface.co", "docs.docker.com", "blog.secureview.tech",
+    "huggingface.co", "docs.docker.com",
     "sxwen.com", "docs.sxwen.com",
     "shields.io", "img.shields.io", "creativecommons.org",
 }
